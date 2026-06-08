@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ATELIER HORLOGER — Haute Horlogerie</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-abyss:       #050505;
+      --color-obsidian:    #0a0a0a;
+      --color-charcoal:    #111111;
+      --color-gunmetal:    #1a1a1a;
+      --color-steel:       #2a2a2a;
+      --color-silver:      #888888;
+      --color-platinum:    #bbbbbb;
+      --color-white:       #f0f0f0;
+      --color-pure-white:  #ffffff;
+      --color-gold:        #c9a96e;
+      --color-gold-bright: #d4af37;
+      --color-rose-gold:   #b76e79;
+      --color-bronze:      #8b7355;
+      --color-cta:         var(--color-gold);
+      --color-cta-hover:   var(--color-gold-bright);
+      --color-focus:       var(--color-gold);
+      --color-error:       #e05555;
+      --font-display:  'Cormorant Garamond', 'Times New Roman', serif;
+      --font-body:     'DM Sans', system-ui, -apple-system, sans-serif;
+      --font-mono:     ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --space-xs:  4px; --space-sm: 8px; --space-md: 16px; --space-lg: 24px;
+      --space-xl: 32px; --space-2xl: 48px; --space-3xl: 64px; --space-4xl: 96px; --space-5xl: 128px;
+      --max-width: 1200px; --nav-height: 72px;
+      --radius-sm: 2px; --radius-md: 4px; --radius-lg: 8px;
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background: var(--color-abyss);
+      color: var(--color-white);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+    ul { list-style: none; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+    .container { width: 100%; max-width: var(--max-width); margin: 0 auto; padding: 0 var(--space-xl); }
+
+    /* Scroll reveal */
+    .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.7s var(--ease-out-expo), transform 0.7s var(--ease-out-expo); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* NAV */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; height: var(--nav-height); z-index: 1000;
+      background: rgba(5,5,5,0.85);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .nav.scrolled { background: rgba(5,5,5,0.95); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 100%; max-width: var(--max-width); margin: 0 auto; padding: 0 var(--space-xl); }
+    .nav-logo { font-family: var(--font-display); font-size: 1.35rem; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; color: var(--color-pure-white); }
+    .nav-logo span { color: var(--color-gold); }
+    .nav-links { display: flex; gap: var(--space-2xl); }
+    .nav-links a { font-size: 0.75rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-platinum); transition: color 0.2s; position: relative; }
+    .nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 1px; background: var(--color-gold); transition: width 0.4s var(--ease-out-expo); }
+    .nav-links a:hover { color: var(--color-pure-white); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-cart { display: flex; align-items: center; gap: var(--space-sm); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-platinum); }
+    .nav-cart:hover { color: var(--color-pure-white); }
+    .nav-cart-count {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 18px; height: 18px; border-radius: 50%; background: var(--color-gold);
+      color: var(--color-abyss); font-size: 0.65rem; font-weight: 700;
+    }
+    .nav-cart-count:empty { display: none; }
+    .nav-cart-count.bump { animation: bump 0.3s var(--ease-out-expo); }
+    @keyframes bump { 0%,100%{transform:scale(1)} 50%{transform:scale(1.4)} }
+    .nav-hamburger { display: none; flex-direction: column; gap: 5px; padding: var(--space-sm); }
+    .nav-hamburger span { display: block; width: 22px; height: 1.5px; background: var(--color-platinum); transition: all 0.4s var(--ease-out-expo); }
+    .nav-hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(4.5px,4.5px); }
+    .nav-hamburger.active span:nth-child(2) { opacity: 0; }
+    .nav-hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(4.5px,-4.5px); }
+
+    /* SECTIONS */
+    .section { padding: var(--space-5xl) 0; position: relative; }
+    .section-dark  { background: var(--color-obsidian); }
+    .section-deep  { background: var(--color-abyss); }
+    .section-carbon { background: var(--color-charcoal); }
+
+    /* HERO */
+    .hero { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: var(--color-abyss); position: relative; overflow: hidden; }
+    .hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 60% at 50% 35%, rgba(201,169,110,0.06) 0%, transparent 70%), radial-gradient(ellipse 50% 80% at 80% 50%, rgba(183,110,121,0.04) 0%, transparent 60%), var(--color-abyss); }
+    .hero-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px); background-size: 60px 60px; mask-image: radial-gradient(ellipse 60% 60% at 50% 40%, black 30%, transparent 70%); }
+    .hero-content { position: relative; text-align: center; z-index: 2; padding: 0 var(--space-xl); }
+    .hero-eyebrow { font-family: var(--font-body); font-size: 0.7rem; font-weight: 500; letter-spacing: 0.25em; text-transform: uppercase; color: var(--color-gold); margin-bottom: var(--space-lg); }
+    .hero-title { font-family: var(--font-display); font-size: clamp(3.5rem, 8vw, 7rem); font-weight: 300; line-height: 1.05; letter-spacing: -0.02em; color: var(--color-pure-white); margin-bottom: var(--space-md); }
+    .hero-title em { font-style: italic; color: var(--color-gold); }
+    .hero-subtitle { font-family: var(--font-body); font-size: clamp(0.9rem, 1.5vw, 1.1rem); font-weight: 300; letter-spacing: 0.08em; color: var(--color-platinum); max-width: 520px; margin: 0 auto var(--space-2xl); line-height: 1.7; }
+    .hero-ctas { display: flex; gap: var(--space-md); justify-content: center; flex-wrap: wrap; }
+    .scroll-indicator { position: absolute; bottom: var(--space-2xl); left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: var(--space-sm); color: var(--color-silver); font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.6; animation: fadeInUp 1s var(--ease-out-expo) 1.5s both; }
+    .scroll-line { width: 1px; height: 40px; background: linear-gradient(to bottom, var(--color-gold), transparent); animation: scrollPulse 2s ease-in-out infinite; }
+    @keyframes scrollPulse { 0%,100%{transform:scaleY(1);opacity:0.6} 50%{transform:scaleY(1.4);opacity:1} }
+    @keyframes fadeInUp { from{opacity:0;transform:translateX(-50%) translateY(20px)} to{opacity:0.6;transform:translateX(-50%) translateY(0)} }
+
+    /* BUTTONS */
+    .btn { display: inline-flex; align-items: center; gap: var(--space-sm); padding: 14px 32px; font-family: var(--font-body); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; transition: all 0.4s var(--ease-out-expo); position: relative; overflow: hidden; }
+    .btn::before { content: ''; position: absolute; inset: 0; background: var(--color-pure-white); opacity: 0; transition: opacity 0.2s; }
+    .btn:hover::before { opacity: 0.05; }
+    .btn-primary { background: var(--color-gold); color: var(--color-abyss); }
+    .btn-primary:hover { background: var(--color-gold-bright); }
+    .btn-outline { border: 1px solid rgba(255,255,255,0.25); color: var(--color-pure-white); }
+    .btn-outline:hover { border-color: var(--color-gold); color: var(--color-gold); }
+    .btn-ghost { color: var(--color-gold); padding: 0; border-bottom: 1px solid transparent; }
+    .btn-ghost:hover { border-bottom-color: var(--color-gold); }
+
+    /* SECTION HEADERS */
+    .section-header { text-align: center; margin-bottom: var(--space-4xl); }
+    .section-eyebrow { font-family: var(--font-body); font-size: 0.65rem; font-weight: 500; letter-spacing: 0.25em; text-transform: uppercase; color: var(--color-gold); margin-bottom: var(--space-md); }
+    .section-title { font-family: var(--font-display); font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 300; line-height: 1.15; letter-spacing: -0.01em; color: var(--color-pure-white); }
+    .section-title em { font-style: italic; color: var(--color-gold); }
+
+    /* PHILOSOPHY */
+    .philosophy-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4xl); align-items: center; }
+    .philosophy-visual { position: relative; }
+    .philosophy-img { width: 100%; aspect-ratio: 3/4; object-fit: cover; background: var(--color-gunmetal); position: relative; overflow: hidden; }
+    .philosophy-img img { width: 100%; height: 100%; object-fit: cover; }
+    .philosophy-accent { position: absolute; bottom: -20px; right: -20px; width: 120px; height: 120px; border: 1px solid var(--color-gold); opacity: 0.3; z-index: -1; }
+    .philosophy-text h3 { font-family: var(--font-display); font-size: 1.8rem; font-weight: 400; line-height: 1.3; color: var(--color-pure-white); margin-bottom: var(--space-lg); }
+    .philosophy-text p { font-size: 0.95rem; line-height: 1.8; color: var(--color-platinum); margin-bottom: var(--space-lg); }
+    .philosophy-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-lg); margin-top: var(--space-xl); padding-top: var(--space-xl); border-top: 1px solid rgba(255,255,255,0.08); }
+    .stat-number { font-family: var(--font-display); font-size: 2rem; font-weight: 300; color: var(--color-gold); line-height: 1; }
+    .stat-label { font-size: 0.65rem; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; color: var(--color-silver); margin-top: var(--space-xs); }
+
+    /* COLLECTION */
+    .collection-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-lg); }
+    .watch-card {
+      background: var(--color-gunmetal); position: relative; overflow: hidden; cursor: pointer;
+      transition: transform 0.4s var(--ease-out-expo), box-shadow 0.4s;
+    }
+    .watch-card:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+    .watch-card-image { aspect-ratio: 3/4; background: var(--color-charcoal); position: relative; overflow: hidden; }
+    .watch-card-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s var(--ease-out-expo); }
+    .watch-card:hover .watch-card-image img { transform: scale(1.05); }
+    .watch-card-badge { position: absolute; top: var(--space-md); right: var(--space-md); padding: 4px 10px; background: rgba(0,0,0,0.7); backdrop-filter: blur(8px); font-size: 0.6rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--color-gold); border: 1px solid rgba(201,169,110,0.3); }
+    .watch-card-info { padding: var(--space-lg); }
+    .watch-card-collection { font-size: 0.6rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--color-gold); margin-bottom: var(--space-sm); }
+    .watch-card-name { font-family: var(--font-display); font-size: 1.3rem; font-weight: 400; color: var(--color-pure-white); line-height: 1.2; margin-bottom: var(--space-sm); }
+    .watch-card-desc { font-size: 0.8rem; line-height: 1.6; color: var(--color-silver); margin-bottom: var(--space-md); }
+    .watch-card-footer { display: flex; align-items: center; justify-content: space-between; }
+    .watch-card-price { font-family: var(--font-body); font-size: 0.85rem; font-weight: 600; color: var(--color-pure-white); letter-spacing: 0.05em; }
+    .watch-card-link { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-gold); display: flex; align-items: center; gap: 4px; transition: color 0.2s; }
+    .watch-card-link:hover { color: var(--color-gold-bright); }
+    .watch-card-link .arrow { display: inline-block; transition: transform 0.2s; }
+    .watch-card:hover .watch-card-link .arrow { transform: translateX(4px); }
+
+    /* CRAFTSMANSHIP */
+    .craft-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-lg); }
+    .craft-card { text-align: center; padding: var(--space-2xl) var(--space-lg); background: var(--color-gunmetal); transition: background 0.4s; }
+    .craft-card:hover { background: var(--color-steel); }
+    .craft-icon { width: 48px; height: 48px; margin: 0 auto var(--space-lg); display: flex; align-items: center; justify-content: center; color: var(--color-gold); }
+    .craft-icon svg { width: 100%; height: 100%; stroke: currentColor; fill: none; stroke-width: 0.8; }
+    .craft-card h4 { font-family: var(--font-display); font-size: 1.2rem; font-weight: 400; color: var(--color-pure-white); margin-bottom: var(--space-sm); }
+    .craft-card p { font-size: 0.8rem; line-height: 1.7; color: var(--color-silver); }
+
+    /* FEATURED */
+    .featured { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 0; min-height: 80vh; }
+    .featured-image { background: var(--color-charcoal); position: relative; min-height: 400px; }
+    .featured-image img { width: 100%; height: 100%; object-fit: cover; }
+    .featured-content { display: flex; flex-direction: column; justify-content: center; padding: var(--space-4xl); background: var(--color-gunmetal); }
+    .featured-content .section-eyebrow { text-align: left; }
+    .featured-content h3 { font-family: var(--font-display); font-size: 2.5rem; font-weight: 300; line-height: 1.15; color: var(--color-pure-white); margin-bottom: var(--space-lg); }
+    .featured-content p { font-size: 0.9rem; line-height: 1.8; color: var(--color-platinum); margin-bottom: var(--space-xl); }
+    .featured-specs { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md); margin-bottom: var(--space-xl); }
+    .spec-item { padding: var(--space-md); background: rgba(255,255,255,0.03); border-left: 1px solid var(--color-gold); }
+    .spec-value { font-family: var(--font-body); font-size: 0.8rem; font-weight: 600; color: var(--color-pure-white); }
+    .spec-label { font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-silver); margin-top: 2px; }
+
+    /* SHOP */
+    .shop-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-2xl); flex-wrap: wrap; gap: var(--space-md); }
+    .shop-filters { display: flex; gap: var(--space-sm); }
+    .filter-btn { padding: 8px 16px; font-size: 0.65rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-silver); border: 1px solid rgba(255,255,255,0.1); background: transparent; transition: all 0.2s; }
+    .filter-btn:hover, .filter-btn.active { color: var(--color-gold); border-color: var(--color-gold); }
+    .filter-btn.active { background: rgba(201,169,110,0.08); }
+    .shop-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-lg); }
+    .product-card { background: var(--color-gunmetal); position: relative; overflow: hidden; transition: transform 0.4s var(--ease-out-expo); }
+    .product-card:hover { transform: translateY(-4px); }
+    .product-card-image { aspect-ratio: 1; background: var(--color-charcoal); position: relative; overflow: hidden; }
+    .product-card-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s var(--ease-out-expo); }
+    .product-card:hover .product-card-image img { transform: scale(1.06); }
+    .product-card-actions { position: absolute; bottom: 0; left: 0; right: 0; padding: var(--space-md); background: linear-gradient(to top, rgba(0,0,0,0.85), transparent); display: flex; justify-content: flex-end; opacity: 0; transform: translateY(10px); transition: all 0.4s var(--ease-out-expo); }
+    .product-card:hover .product-card-actions, .product-card:focus-within .product-card-actions { opacity: 1; transform: translateY(0); }
+    .btn-add-cart { padding: 10px 20px; font-size: 0.65rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; background: var(--color-gold); color: var(--color-abyss); transition: background 0.2s; }
+    .btn-add-cart:hover { background: var(--color-gold-bright); }
+    .btn-add-cart.in-cart { background: var(--color-gunmetal); color: var(--color-gold); border: 1px solid var(--color-gold); pointer-events: none; }
+    .product-card-info { padding: var(--space-lg); }
+    .product-card-collection { font-size: 0.6rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--color-gold); margin-bottom: var(--space-xs); }
+    .product-card-name { font-family: var(--font-display); font-size: 1.15rem; font-weight: 400; color: var(--color-pure-white); margin-bottom: var(--space-xs); }
+    .product-card-material { font-size: 0.7rem; color: var(--color-silver); margin-bottom: var(--space-sm); }
+    .product-card-price { font-size: 0.9rem; font-weight: 600; color: var(--color-pure-white); letter-spacing: 0.03em; }
+
+    /* CART DRAWER */
+    .cart-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 2000; opacity: 0; pointer-events: none; transition: opacity 0.4s; }
+    .cart-overlay.open { opacity: 1; pointer-events: auto; }
+    .cart-drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(100vw, 440px); background: var(--color-charcoal); z-index: 2001; transform: translateX(100%); transition: transform 0.4s var(--ease-out-expo); display: flex; flex-direction: column; }
+    .cart-drawer.open { transform: translateX(0); }
+    .cart-drawer-header { display: flex; align-items: center; justify-content: space-between; padding: var(--space-lg) var(--space-xl); border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .cart-drawer-header h3 { font-family: var(--font-display); font-size: 1.3rem; font-weight: 400; color: var(--color-pure-white); }
+    .cart-close { width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; color: var(--color-silver); font-size: 1.2rem; transition: color 0.2s; }
+    .cart-close:hover { color: var(--color-pure-white); }
+    .cart-items { flex: 1; overflow-y: auto; padding: var(--space-lg) var(--space-xl); }
+    .cart-item { display: flex; gap: var(--space-md); padding: var(--space-md) 0; border-bottom: 1px solid rgba(255,255,255,0.05); align-items: flex-start; }
+    .cart-item-image { width: 72px; height: 72px; background: var(--color-gunmetal); flex-shrink: 0; }
+    .cart-item-image img { width: 100%; height: 100%; object-fit: cover; }
+    .cart-item-name { font-family: var(--font-display); font-size: 0.95rem; color: var(--color-pure-white); margin-bottom: 2px; }
+    .cart-item-material { font-size: 0.65rem; color: var(--color-silver); margin-bottom: var(--space-sm); }
+    .cart-item-quantity { display: flex; align-items: center; gap: var(--space-sm); }
+    .qty-btn { width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; background: var(--color-steel); color: var(--color-platinum); font-size: 0.8rem; transition: all 0.2s; }
+    .qty-btn:hover { background: var(--color-gold); color: var(--color-abyss); }
+    .qty-value { font-size: 0.8rem; font-weight: 500; color: var(--color-pure-white); min-width: 20px; text-align: center; }
+    .cart-item-price { font-size: 0.8rem; font-weight: 600; color: var(--color-pure-white); }
+    .cart-item-remove { font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-silver); margin-left: auto; transition: color 0.2s; flex-shrink: 0; }
+    .cart-item-remove:hover { color: var(--color-error); }
+    .cart-drawer-footer { padding: var(--space-lg) var(--space-xl); border-top: 1px solid rgba(255,255,255,0.08); }
+    .cart-total { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-md); }
+    .cart-total-label { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-silver); }
+    .cart-total-value { font-family: var(--font-body); font-size: 1.1rem; font-weight: 600; color: var(--color-pure-white); }
+    .cart-empty { text-align: center; padding: var(--space-3xl) 0; color: var(--color-silver); font-size: 0.85rem; }
+    .btn-checkout { width: 100%; padding: 16px; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; background: var(--color-gold); color: var(--color-abyss); transition: background 0.2s; }
+    .btn-checkout:hover { background: var(--color-gold-bright); }
+    .btn-checkout:disabled { background: var(--color-steel); color: var(--color-silver); cursor: not-allowed; }
+
+    /* TOAST */
+    .toast { position: fixed; bottom: var(--space-xl); left: 50%; transform: translateX(-50%) translateY(100px); padding: 14px 28px; background: var(--color-gunmetal); border: 1px solid var(--color-gold); color: var(--color-pure-white); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.08em; z-index: 3000; opacity: 0; transition: all 0.4s var(--ease-out-expo); pointer-events: none; }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* NEWSLETTER */
+    .newsletter { text-align: center; max-width: 500px; margin: 0 auto; }
+    .newsletter h3 { font-family: var(--font-display); font-size: 1.8rem; font-weight: 300; color: var(--color-pure-white); margin-bottom: var(--space-sm); }
+    .newsletter p { font-size: 0.85rem; color: var(--color-silver); margin-bottom: var(--space-xl); }
+    .newsletter-form { display: flex; gap: 0; border: 1px solid rgba(255,255,255,0.15); max-width: 440px; margin: 0 auto; }
+    .newsletter-form input { flex: 1; padding: 14px 16px; background: transparent; border: none; color: var(--color-pure-white); font-family: var(--font-body); font-size: 0.8rem; outline: none; }
+    .newsletter-form input::placeholder { color: var(--color-silver); }
+    .newsletter-form button { padding: 14px 24px; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; background: var(--color-gold); color: var(--color-abyss); transition: background 0.2s; white-space: nowrap; }
+    .newsletter-form button:hover { background: var(--color-gold-bright); }
+
+    /* FOOTER */
+    .footer { padding: var(--space-4xl) 0 var(--space-xl); background: var(--color-abyss); border-top: 1px solid rgba(255,255,255,0.05); }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: var(--space-2xl); margin-bottom: var(--space-3xl); }
+    .footer-brand p { font-size: 0.8rem; line-height: 1.7; color: var(--color-silver); margin-top: var(--space-md); max-width: 260px; }
+    .footer-col h4 { font-family: var(--font-body); font-size: 0.65rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--color-pure-white); margin-bottom: var(--space-lg); }
+    .footer-col a { display: block; font-size: 0.8rem; color: var(--color-silver); margin-bottom: var(--space-sm); transition: color 0.2s; }
+    .footer-col a:hover { color: var(--color-gold); }
+    .footer-bottom { display: flex; align-items: center; justify-content: space-between; padding-top: var(--space-xl); border-top: 1px solid rgba(255,255,255,0.05); flex-wrap: wrap; gap: var(--space-md); }
+    .footer-bottom p { font-size: 0.7rem; color: var(--color-silver); }
+    .footer-social { display: flex; gap: var(--space-lg); }
+    .footer-social a { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-silver); transition: color 0.2s; }
+    .footer-social a:hover { color: var(--color-gold); }
+
+    /* IMAGE PLACEHOLDER */
+    .img-placeholder {
+      background: linear-gradient(135deg, var(--color-charcoal) 0%, var(--color-gunmetal) 50%, var(--color-charcoal) 100%);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .img-placeholder::after { content: '⌚'; font-size: 3rem; opacity: 0.15; color: var(--color-gold); }
+
+    /* RESPONSIVE */
+    @media (max-width: 1024px) {
+      .philosophy-grid { grid-template-columns: 1fr; gap: var(--space-2xl); }
+      .philosophy-visual { order: -1; }
+      .collection-grid, .shop-grid { grid-template-columns: repeat(2, 1fr); }
+      .craft-grid { grid-template-columns: repeat(2, 1fr); }
+      .featured { grid-template-columns: 1fr; }
+      .featured-image { aspect-ratio: 16/9; min-height: 0; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      :root { --nav-height: 60px; --space-5xl: 80px; --space-4xl: 56px; --space-3xl: 40px; }
+      .nav-links { display: none; }
+      .nav-links.open { display: flex; flex-direction: column; position: absolute; top: var(--nav-height); left: 0; right: 0; background: rgba(5,5,5,0.98); backdrop-filter: blur(20px); padding: var(--space-xl); gap: var(--space-lg); border-bottom: 1px solid rgba(255,255,255,0.06); }
+      .nav-hamburger { display: flex; }
+      .collection-grid, .shop-grid, .craft-grid { grid-template-columns: 1fr; }
+      .philosophy-stats { grid-template-columns: repeat(3, 1fr); }
+      .section { padding: var(--space-4xl) 0; }
+      .container { padding: 0 var(--space-md); }
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-brand p { max-width: none; }
+      .cart-drawer { width: 100vw; }
+    }
+    @media (max-width: 480px) {
+      .hero-ctas { flex-direction: column; align-items: center; }
+      .btn { width: 100%; justify-content: center; }
+      .philosophy-stats { grid-template-columns: 1fr; gap: var(--space-md); }
+      .shop-filters { width: 100%; overflow-x: auto; padding-bottom: var(--space-sm); }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">Atelier<span>&nbsp;Horloger</span></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#philosophy">Philosophy</a></li>
+        <li><a href="#collection">Collection</a></li>
+        <li><a href="#craftsmanship">Craftsmanship</a></li>
+        <li><a href="#shop">Boutique</a></li>
+      </ul>
+      <button class="nav-cart" id="cartToggle" aria-label="Open cart">
+        Cart
+        <span class="nav-cart-count" id="cartCount"></span>
+      </button>
+      <button class="nav-hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow reveal">Haute Horlogerie — Since 2001</p>
+      <h1 class="hero-title reveal">
+        A Racing Machine<br>
+        <em>For The Wrist</em>
+      </h1>
+      <p class="hero-subtitle reveal">
+        Where cutting-edge engineering meets uncompromising artistry.
+        Each timepiece is a testament to the impossible — a symphony of
+        titanium, carbon, and gold, crafted without concession.
+      </p>
+      <div class="hero-ctas reveal">
+        <a href="#collection" class="btn btn-primary">Discover The Collection</a>
+        <a href="#shop" class="btn btn-outline">Visit Boutique</a>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <section class="section section-dark" id="philosophy">
+    <div class="container">
+      <div class="philosophy-grid">
+        <div class="philosophy-visual reveal">
+          <div class="philosophy-img">
+            <img src="assets/RM1.png" alt="Master watchmaker at work">
+          </div>
+          <div class="philosophy-accent"></div>
+        </div>
+        <div class="philosophy-text reveal">
+          <p class="section-eyebrow">Our Philosophy</p>
+          <h3>A watch that defies the ordinary — born from a culture of extreme innovation.</h3>
+          <p>
+            We do not follow horological tradition. We break it. Every Atelier Horloger
+            timepiece is conceived without compromise: a fusion of Formula 1 materials,
+            aerospace engineering, and the finest Swiss hand-finishing. The result is a
+            watch that is as much a racing machine as it is a work of art.
+          </p>
+          <p>
+            From the hand-polished titanium bridges to the skeletonized movement architecture,
+            every component is designed to be seen, admired, and experienced. This is not
+            a watch you wear — it is a statement you make.
+          </p>
+          <div class="philosophy-stats">
+            <div><div class="stat-number">200+</div><div class="stat-label">Hours of Assembly</div></div>
+            <div><div class="stat-number">500+</div><div class="stat-label">Components</div></div>
+            <div><div class="stat-number">50g</div><div class="stat-label">Lightest Calibre</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-deep" id="collection">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="section-eyebrow">The Collection</p>
+        <h2 class="section-title">Extraordinary <em>Timepieces</em></h2>
+      </div>
+      <div class="collection-grid">
+        <div class="watch-card reveal" style="transition-delay:0ms;">
+          <div class="watch-card-image">
+            <img src="assets/RM1.png" alt="Luxury watch">
+            <span class="watch-card-badge">Limited</span>
+          </div>
+          <div class="watch-card-info">
+            <p class="watch-card-collection">RM Collection</p>
+            <h3 class="watch-card-name">Tourbillon RM 27-05</h3>
+            <p class="watch-card-desc">Flying tourbillon in grade 5 titanium with carbon TPT® case. 55-hour power reserve.</p>
+            <div class="watch-card-footer">
+              <span class="watch-card-price">$1,050,000</span>
+              <a href="#shop" class="watch-card-link">Details <span class="arrow">→</span></a>
+            </div>
+          </div>
+        </div>
+        <div class="watch-card reveal" style="transition-delay:100ms;">
+          <div class="watch-card-image">
+            <img src="assets/RM1.png" alt="Luxury watch">
+            <span class="watch-card-badge">New</span>
+          </div>
+          <div class="watch-card-info">
+            <p class="watch-card-collection">RM Collection</p>
+            <h3 class="watch-card-name">Chronograph RM 72-01</h3>
+            <p class="watch-card-desc">Automatic flyback chronograph in rose gold with titanium baseplate.</p>
+            <div class="watch-card-footer">
+              <span class="watch-card-price">$385,000</span>
+              <a href="#shop" class="watch-card-link">Details <span class="arrow">→</span></a>
+            </div>
+          </div>
+        </div>
+        <div class="watch-card reveal" style="transition-delay:200ms;">
+          <div class="watch-card-image">
+            <img src="assets/RM1.png" alt="Luxury watch">
+            <span class="watch-card-badge">Iconic</span>
+          </div>
+          <div class="watch-card-info">
+            <p class="watch-card-collection">RM Collection</p>
+            <h3 class="watch-card-name">Automatic RM 67-02</h3>
+            <p class="watch-card-desc">Ultra-thin automatic in Quartz TPT®. The lightest automatic watch ever made.</p>
+            <div class="watch-card-footer">
+              <span class="watch-card-price">$168,000</span>
+              <a href="#shop" class="watch-card-link">Details <span class="arrow">→</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-deep" id="featured">
+    <div class="featured">
+      <div class="featured-image">
+        <img src="assets/RM1.png" alt="Tourbillon RM 88">
+      </div>
+      <div class="featured-content">
+        <p class="section-eyebrow reveal">Pièce de Résistance</p>
+        <h3 class="reveal">Tourbillon RM 88</h3>
+        <p class="reveal">
+          A masterpiece of transparency and lightness — the RM 88 Automatic
+          Tourbillon Smiley embodies joy and technical prowess in equal measure.
+          Every component floats within the sapphire case, suspended in a
+          micro-blasted titanium architecture.
+        </p>
+        <div class="featured-specs reveal">
+          <div class="spec-item"><div class="spec-value">Ø 48.15 mm</div><div class="spec-label">Case Diameter</div></div>
+          <div class="spec-item"><div class="spec-value">13.5 mm</div><div class="spec-label">Thickness</div></div>
+          <div class="spec-item"><div class="spec-value">50 hrs</div><div class="spec-label">Power Reserve</div></div>
+          <div class="spec-item"><div class="spec-value">5 ATM</div><div class="spec-label">Water Resistance</div></div>
+        </div>
+        <a href="#shop" class="btn btn-primary reveal">Enquire Now</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-carbon" id="craftsmanship">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="section-eyebrow">The Art of Making</p>
+        <h2 class="section-title">Uncompromising <em>Craftsmanship</em></h2>
+      </div>
+      <div class="craft-grid">
+        <div class="craft-card reveal" style="transition-delay:0ms;">
+          <div class="craft-icon">
+            <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="20"/><circle cx="24" cy="24" r="14"/><line x1="24" y1="4" x2="24" y2="10"/><line x1="24" y1="38" x2="24" y2="44"/><line x1="4" y1="24" x2="10" y2="24"/><line x1="38" y1="24" x2="44" y2="24"/></svg>
+          </div>
+          <h4>Skeletonized Movement</h4>
+          <p>Every bridge and plate is hollowed to its absolute limit, revealing the beating heart of the calibre. Nothing is hidden — everything is celebrated.</p>
+        </div>
+        <div class="craft-card reveal" style="transition-delay:100ms;">
+          <div class="craft-icon">
+            <svg viewBox="0 0 48 48"><polygon points="24,4 44,18 44,36 24,44 4,36 4,18"/><polyline points="24,24 24,44"/><polyline points="4,18 24,24 44,18"/></svg>
+          </div>
+          <h4>Advanced Materials</h4>
+          <p>Carbon TPT®, Quartz TPT®, grade 5 titanium, and LITAL® alloy — materials drawn from Formula 1 and aerospace, not traditional watchmaking.</p>
+        </div>
+        <div class="craft-card reveal" style="transition-delay:200ms;">
+          <div class="craft-icon">
+            <svg viewBox="0 0 48 48"><rect x="8" y="12" width="32" height="24" rx="3"/><line x1="24" y1="12" x2="24" y2="36"/><line x1="14" y1="18" x2="34" y2="18"/><circle cx="24" cy="24" r="4"/></svg>
+          </div>
+          <h4>Hand Finishing</h4>
+          <p>Anglage, perlage, and mirror-polishing — each surface is finished by a single master watchmaker over hundreds of hours. Machines cannot replicate this.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-dark" id="shop">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="section-eyebrow">The Boutique</p>
+        <h2 class="section-title">Acquire a <em>Masterpiece</em></h2>
+      </div>
+      <div class="shop-header reveal">
+        <div class="shop-filters">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="tourbillon">Tourbillon</button>
+          <button class="filter-btn" data-filter="chronograph">Chronograph</button>
+          <button class="filter-btn" data-filter="automatic">Automatic</button>
+        </div>
+      </div>
+      <div class="shop-grid" id="shopGrid">
+        <!-- Product 1 -->
+        <div class="product-card reveal" data-category="tourbillon" style="transition-delay:0ms;">
+          <div class="product-card-image">
+            <img src="assets/RM1.png" alt="Luxury watch">
+            <div class="product-card-actions">
+              <button class="btn-add-cart" data-id="1" data-name="RM 27-05 Tourbillon" data-price="1050000" data-material="Carbon TPT® / Titanium">Add to Cart</button>
+            </div>
+          </div>
+          <div class="product-card-info">
+            <p class="product-card-collection">Tourbillon</p>
+            <h4 class="product-card-name">RM 27-05 Flying Tourbillon</h4>
+            <p class="product-card-material">Carbon TPT® · Grade 5 Titanium</p>
+            <p class="product-card-price">$1,050,000</p>
+          </div>
+        </div>
+        <!-- Product 2 -->
+        <div class="product-card reveal" data-category="tourbillon" style="transition-delay:50ms;">
+          <div class="product-card-image">
+            <img src="assets/RM1.png" alt="Luxury watch">
+            <div class="product-card-actions">
+              <button class="btn-add-cart" data-id="2" data-name="RM 88 Tourbillon Smiley" data-price="980000" data-material="ATZ Ceramic / Titanium">Add to Cart</button>
+            </div>
+          </div>
+          <div class="product-card-info">
+            <p class="product-card-collection">Tourbillon</p>
+            <h4 class="product-card-name">RM 88 Automatic Tourbillon Smiley</h4>
+            <p class="product-card-material">ATZ Ceramic · Titanium</p>
+            <p class="product-card-price">$980,000</p>
+          </div>
+        </div>
+        <!-- Product 3 -->
+        <div class="product-card reveal" data-category="chronograph" style="transition-delay:100ms;">
+          <div class="product-card-image">
+            <img src="assets/RM1.png" alt="Luxury watch">
+            <div class="product-card-actions">
+              <button class="btn-add-cart" data-id="3" data-name="RM 72-01 Chronograph" data-price="385000" data-material="Rose Gold / Titanium">Add to Cart</button>
+            </div>
+          </div>
+          <div class="product-card-info">
+            <p class="product-card-collection">Chronograph</p>
+            <h4 class="product-card-name">RM 72-01 Flyback Chronograph</h4>
+            <p class="product-card-material">18K Rose Gold · Titanium</p>
+            <p class="product-card-price">$385,000</p>
+          </div>
+        </div>
+        <!-- Product 4 -->
+        <div class="product-card reveal" data-category="automatic" style="transition-delay:150ms;">
+          <div class="product-card-image">
+            <img src="assets/RM1.png" alt="Luxury watch">
+            <div class="product-card-actions">
+              <button class="btn-add-cart" data-id="4" data-name="RM 67-02 Automatic" data-price="168000" data-material="Quartz TPT® / Titanium">Add to Cart</button>
+            </div>
+          </div>
+          <div class="product-card-info">
+            <p class="product-card-collection">Automatic</p>
+            <h4 class="product-card-name">RM 67-02 Ultra-Thin Automatic</h4>
+            <p class="product-card-material">Quartz TPT® · Titanium</p>
+            <p class="product-card-price">$168,000</p>
+          </div>
+        </div>
+        <!-- Product 5 -->
+        <div class="product-card reveal" data-category="chronograph" style="transition-delay:200ms;">
+          <div class="product-card-image">
+            <img src="assets/RM1.png" alt="Luxury watch">
+            <div class="product-card-actions">
+              <button class="btn-add-cart" data-id="5" data-name="RM 11-05 Chronograph" data-price="225000" data-material="Carbon TPT® / Titanium">Add to Cart</button>
+            </div>
+          </div>
+          <div class="product-card-info">
+            <p class="product-card-collection">Chronograph</p>
+            <h4 class="product-card-name">RM 11-05 Automatic Chronograph</h4>
+            <p class="product-card-material">Carbon TPT® · Titanium</p>
+            <p class="product-card-price">$225,000</p>
+          </div>
+        </div>
+        <!-- Product 6 -->
+        <div class="product-card reveal" data-category="automatic" style="transition-delay:250ms;">
+          <div class="product-card-image">
+            <img src="assets/RM1.png" alt="Luxury watch">
+            <div class="product-card-actions">
+              <button class="btn-add-cart" data-id="6" data-name="RM 030 Automatic" data-price="145000" data-material="Titanium / Carbon TPT®">Add to Cart</button>
+            </div>
+          </div>
+          <div class="product-card-info">
+            <p class="product-card-collection">Automatic</p>
+            <h4 class="product-card-name">RM 030 Automatic Declutchable Rotor</h4>
+            <p class="product-card-material">Titanium · Carbon TPT®</p>
+            <p class="product-card-price">$145,000</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-deep">
+    <div class="container">
+      <div class="newsletter reveal">
+        <h3>Join the Circle</h3>
+        <p>Receive exclusive access to new releases, private events, and the stories behind our most ambitious creations.</p>
+        <form class="newsletter-form" id="newsletterForm">
+          <input type="email" placeholder="Your email address" required>
+          <button type="submit">Subscribe</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="nav-logo">Atelier<span>&nbsp;Horloger</span></a>
+          <p>Swiss-made haute horlogerie at the intersection of engineering excellence and artistic expression.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Collection</h4>
+          <a href="#collection">Tourbillon</a><a href="#collection">Chronograph</a><a href="#collection">Automatic</a><a href="#collection">Limited Editions</a>
+        </div>
+        <div class="footer-col">
+          <h4>Maison</h4>
+          <a href="#philosophy">Our Story</a><a href="#craftsmanship">Craftsmanship</a><a href="#">Boutiques</a><a href="#">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h4>Client Care</h4>
+          <a href="#">Service & Repair</a><a href="#">Warranty</a><a href="#">FAQ</a><a href="#">Privacy Policy</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Atelier Horloger SA. All rights reserved.</p>
+        <div class="footer-social">
+          <a href="#">Instagram</a><a href="#">YouTube</a><a href="#">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart Overlay -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+
+  <!-- Cart Drawer -->
+  <div class="cart-drawer" id="cartDrawer">
+    <div class="cart-drawer-header">
+      <h3>Your Selection</h3>
+      <button class="cart-close" id="cartClose" aria-label="Close cart">&times;</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <div class="cart-empty">Your selection is empty.</div>
+    </div>
+    <div class="cart-drawer-footer">
+      <div class="cart-total">
+        <span class="cart-total-label">Total</span>
+        <span class="cart-total-value" id="cartTotal">$0</span>
+      </div>
+      <button class="btn-checkout" id="checkoutBtn" disabled>Proceed to Enquiry</button>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const cart = [];
+
+    function saveCart() { localStorage.setItem('atelier_cart', JSON.stringify(cart)); }
+    function loadCart() {
+      const saved = localStorage.getItem('atelier_cart');
+      if (saved) JSON.parse(saved).forEach(item => cart.push(item));
+    }
+
+    function addToCart(id, name, price, material) {
+      const existing = cart.find(i => i.id === id);
+      if (existing) { existing.qty += 1; }
+      else { cart.push({ id, name, price: parseInt(price), material, qty: 1 }); }
+      saveCart(); updateCartUI();
+      showToast(`"${name}" added to your selection`);
+    }
+
+    function removeFromCart(id) {
+      const idx = cart.findIndex(i => i.id === id);
+      if (idx > -1) { cart.splice(idx, 1); saveCart(); updateCartUI(); }
+    }
+
+    function updateQty(id, delta) {
+      const item = cart.find(i => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) { removeFromCart(id); return; }
+      saveCart(); updateCartUI();
+    }
+
+    function cartTotal() { return cart.reduce((sum, i) => sum + i.price * i.qty, 0); }
+    function formatPrice(cents) { return '$' + cents.toLocaleString('en-US'); }
+
+    function updateCartUI() {
+      const count = cart.reduce((sum, i) => sum + i.qty, 0);
+      const countEl = document.getElementById('cartCount');
+      countEl.textContent = count || '';
+      if (count > 0) { countEl.classList.add('bump'); setTimeout(() => countEl.classList.remove('bump'), 300); }
+      document.getElementById('cartTotal').textContent = formatPrice(cartTotal());
+      document.getElementById('checkoutBtn').disabled = cart.length === 0;
+
+      const itemsEl = document.getElementById('cartItems');
+      if (cart.length === 0) {
+        itemsEl.innerHTML = '<div class="cart-empty">Your selection is empty.</div>';
+      } else {
+        itemsEl.innerHTML = cart.map(item => `
+          <div class="cart-item">
+            <div class="cart-item-image"><img src="assets/RM1.png" alt=""></div>
+            <div style="flex:1;">
+              <div class="cart-item-name">${item.name}</div>
+              <div class="cart-item-material">${item.material}</div>
+              <div style="display:flex;align-items:center;gap:16px;margin-top:8px;">
+                <div class="cart-item-quantity">
+                  <button class="qty-btn" onclick="updateQty('${item.id}',-1)">−</button>
+                  <span class="qty-value">${item.qty}</span>
+                  <button class="qty-btn" onclick="updateQty('${item.id}',1)">+</button>
+                </div>
+                <span class="cart-item-price">${formatPrice(item.price * item.qty)}</span>
+              </div>
+            </div>
+            <button class="cart-item-remove" onclick="removeFromCart('${item.id}')">Remove</button>
+          </div>
+        `).join('');
+      }
+
+      document.querySelectorAll('.btn-add-cart').forEach(btn => {
+        const inCart = cart.some(i => i.id === btn.dataset.id);
+        btn.textContent = inCart ? 'In Selection ✓' : 'Add to Cart';
+        btn.classList.toggle('in-cart', inCart);
+      });
+    }
+
+    function openCart() { document.getElementById('cartDrawer').classList.add('open'); document.getElementById('cartOverlay').classList.add('open'); document.body.style.overflow = 'hidden'; }
+    function closeCart() { document.getElementById('cartDrawer').classList.remove('open'); document.getElementById('cartOverlay').classList.remove('open'); document.body.style.overflow = ''; }
+
+    document.getElementById('cartToggle').addEventListener('click', openCart);
+    document.getElementById('cartClose').addEventListener('click', closeCart);
+    document.getElementById('cartOverlay').addEventListener('click', closeCart);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeCart(); });
+
+    document.getElementById('checkoutBtn').addEventListener('click', () => {
+      if (cart.length === 0) return;
+      alert('Thank you for your interest. A private client advisor will contact you to complete your acquisition.\n\n' +
+        cart.map(i => `${i.name} × ${i.qty}`).join('\n') + '\n\nTotal: ' + formatPrice(cartTotal()));
+    });
+
+    document.querySelectorAll('.btn-add-cart').forEach(btn => {
+      btn.addEventListener('click', () => addToCart(btn.dataset.id, btn.dataset.name, btn.dataset.price, btn.dataset.material));
+    });
+
+    let toastTimer;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 2500);
+    }
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        document.querySelectorAll('.product-card').forEach(card => {
+          if (filter === 'all' || card.dataset.category === filter) {
+            card.style.display = '';
+            setTimeout(() => { card.style.opacity = '1'; card.style.transform = ''; }, 50);
+          } else {
+            card.style.opacity = '0'; card.style.transform = 'scale(0.95)';
+            setTimeout(() => { card.style.display = 'none'; }, 400);
+          }
+        });
+      });
+    });
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 50));
+
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks');
+    hamburger.addEventListener('click', () => { hamburger.classList.toggle('active'); navLinks.classList.toggle('open'); });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => { hamburger.classList.remove('active'); navLinks.classList.remove('open'); }));
+
+    document.getElementById('newsletterForm').addEventListener('submit', e => {
+      e.preventDefault();
+      showToast('Welcome to the circle. You will receive our next dispatch.');
+      e.target.reset();
+    });
+
+    loadCart(); updateCartUI();
+  </script>
+</body>
+</html>
